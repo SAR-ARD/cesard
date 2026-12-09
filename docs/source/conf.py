@@ -57,11 +57,11 @@ nitpicky = True
 # -- sphinx.ext.autodoc ------------------------------------------------------
 
 autodoc_mock_imports = [
-    'pyproj',
-    'multiformats',
-    'lxml',
-    'pyroSAR',
     'asf_search',
+    'lxml',
+    'multiformats',
+    'pyproj',
+    'pyroSAR',
     'pystac',
 ]
 
