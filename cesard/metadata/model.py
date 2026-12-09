@@ -1,7 +1,7 @@
-"""Canonical metadata interface between SAR-ARD producers and CESARD writers.
+"""Canonical metadata interface between satellite-specific ARD processor packages and cesard writers.
 
 The models in this module define the metadata contract consumed by the generic
-CESARD STAC and XML writers. Satellite-specific packages such as s1ard and
+cesard STAC and XML writers. Satellite-specific packages such as s1ard and
 asard should return :class:`ARDMetadata` rather than a free-form dictionary.
 """
 

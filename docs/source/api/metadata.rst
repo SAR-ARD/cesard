@@ -1,6 +1,17 @@
 Metadata
 --------
 
+Model
+^^^^^
+
+.. automodule:: cesard.metadata.model
+    :members:
+    :undoc-members:
+    :show-inheritance:
+
+    .. autosummary::
+        :nosignatures:
+
 Extraction
 ^^^^^^^^^^
 
