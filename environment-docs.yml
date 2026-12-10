@@ -3,7 +3,7 @@ channels:
   - conda-forge
 dependencies:
   - python>=3.12
-  - spatialist>=0.20.1
+  - spatialist>=0.20.3
   - sphinx
   - sphinx-autodoc-typehints
   - sphinx_rtd_theme>=2.0

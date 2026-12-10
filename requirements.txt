@@ -12,4 +12,4 @@ pystac>=1.8.0,<1.11.0
 python-dateutil
 requests
 scipy
-spatialist>=0.20.1
+spatialist>=0.20.3
