@@ -9,8 +9,8 @@ SAR Processor Requirements Specification
    desired functionality of SAR processing software and do not imply that
    all existing processors already provide this functionality.
 
-1. Purpose and scope
---------------------
+Purpose and scope
+-----------------
 
 This document describes the requirements on SAR processing software for
 integration into the ARD processing framework. Its intended audience
@@ -64,8 +64,8 @@ Applicability depends on the supported mission and source product type.
 Formal requirement identifiers, priorities and quantitative acceptance
 criteria will be established in subsequent revisions.
 
-2. General software requirements
---------------------------------
+General software requirements
+-----------------------------
 
 * Support execution on Linux; support for macOS and Windows is desirable.
 * Provide a programmatic interface through a Python API and/or a command-line
@@ -84,11 +84,11 @@ criteria will be established in subsequent revisions.
 The processor does not need to implement the Python interface of the ARD
 framework itself. This interface can be implemented by a separate adapter.
 
-3. Input and auxiliary data
----------------------------
+Input and auxiliary data
+------------------------
 
-3.1. SAR source products
-~~~~~~~~~~~~~~~~~~~~~~~~
+SAR source products
+~~~~~~~~~~~~~~~~~~~
 
 * Support the native Level-1 product formats of the supported SAR missions
   and acquisition modes.
@@ -104,8 +104,8 @@ framework itself. This interface can be implemented by a separate adapter.
 Direct reading of compressed source products is desirable but not required
 if the framework can extract them beforehand.
 
-3.2. Digital elevation model (DEM)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Digital elevation model (DEM)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * Accept an externally supplied DEM for radiometric and geometric terrain
   correction in a GDAL-readable raster format, preferably GeoTIFF.
@@ -151,8 +151,8 @@ Where supported by the processing algorithm, the spatial resolution and
 alignment of the DEM should be independent of the output pixel spacing
 and grid alignment of the geocoded SAR product.
 
-3.3. Orbit and other auxiliary data
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Orbit and other auxiliary data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * Support the application of external orbit state vectors (OSVs) for the
   respective SAR mission.
@@ -167,11 +167,11 @@ and grid alignment of the geocoded SAR product.
 * Support offline processing when all necessary input and auxiliary data
   are available locally.
 
-4. SAR processing functionality
--------------------------------
+SAR processing functionality
+----------------------------
 
-4.1. Common processing functionality for NRB
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Common processing functionality for NRB
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The processor provides the following functionality as applicable to the
 supported source products:
@@ -199,8 +199,8 @@ is not prescribed, provided that the output satisfies the scientific and
 geometric requirements. Processing that solely applies an incidence-angle
 correction is not considered equivalent to area-based RTC.
 
-4.2. Sentinel-1-specific functionality
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Sentinel-1-specific functionality
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Ground Range Detected (GRD) products:
 
@@ -226,8 +226,8 @@ SLC products (where supported):
 Support for additional mission-specific corrections, such as Extended
 Timing Annotation Dataset (ETAD) corrections, is desirable where relevant.
 
-4.3. Other mission-specific functionality
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Other mission-specific functionality
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For missions such as ERS and Envisat, the processor accounts for the
 mission-specific source product geometry, calibration procedures, orbit
@@ -235,8 +235,8 @@ products and acquisition modes. Applicable corrections and limitations
 are documented. Further mission-specific requirements may be added as
 additional processors and missions are integrated.
 
-5. Geocoding and gridding
--------------------------
+Geocoding and gridding
+----------------------
 
 * Allow specification of the target coordinate reference system (CRS), at
   least WGS84 UTM zones in both hemispheres within the supported geographic
@@ -276,11 +276,11 @@ The SAR processor does not need to implement the Military Grid Reference
 System (MGRS) tiling scheme itself. The ARD framework defines the required
 reference grids and performs final tile extraction and mosaicking.
 
-6. Output datasets
-------------------
+Output datasets
+---------------
 
-6.1. General output requirements
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+General output requirements
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * Provide output datasets in a GDAL-readable raster format, preferably
   GeoTIFF or ENVI with the required accompanying metadata.
@@ -303,8 +303,8 @@ reference grids and performs final tile extraction and mosaicking.
 Final product encoding, including Cloud Optimized GeoTIFF (COG) generation,
 compression and overviews, is the responsibility of the ARD framework.
 
-6.2. Backscatter measurement layers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Backscatter measurement layers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The primary NRB measurement is radiometrically terrain-corrected gamma
 nought, :math:`\gamma^0_T`, for each processed polarization channel.
@@ -314,8 +314,8 @@ Additional desirable measurements are terrain-corrected sigma nought,
 ellipsoid-normalized sigma nought, :math:`\sigma^0_E`. These quantities
 must be distinguished explicitly in the output or accompanying metadata.
 
-6.3. Annotation layers
-~~~~~~~~~~~~~~~~~~~~~~
+Annotation layers
+~~~~~~~~~~~~~~~~~
 
 The following annotation layers are desirable. Their necessity for a
 particular ARD product is determined by the corresponding product
@@ -362,8 +362,8 @@ measurements. The processor documents their physical meaning, units,
 normalization, valid value range and NoData representation. Where relevant,
 it also documents whether an annotation is polarization-dependent.
 
-6.4. Annotation conventions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Annotation conventions
+~~~~~~~~~~~~~~~~~~~~~~
 
 **Backscatter conversion factors**
 
@@ -421,8 +421,8 @@ The final ARD acquisition ID layer, water body mask integration and other
 product-specific layers derived independently of SAR processing are generally
 handled by the ARD framework.
 
-7. Processing configuration
----------------------------
+Processing configuration
+------------------------
 
 The following parameters should be externally configurable where applicable.
 The names, data types and native representation may be processor-specific.
@@ -471,8 +471,8 @@ unsupported or incompatible options. Scientifically relevant defaults and
 any automatically determined parameters are documented. Requested options
 must not be silently ignored.
 
-8. Metadata and provenance
---------------------------
+Metadata and provenance
+-----------------------
 
 The processor makes available the information needed by the ARD framework
 for product metadata generation, scientific traceability and reproduction
@@ -511,8 +511,8 @@ identifiers, need not be duplicated if its actual use is unambiguous.
 The processor does not need to generate final STAC, XML or CEOS-ARD product
 metadata. These are assembled by the ARD framework.
 
-9. Operational requirements
----------------------------
+Operational requirements
+------------------------
 
 The processor is intended for systematic, large-scale ARD generation on
 High-Performance Computing (HPC) infrastructure as well as local systems.
@@ -541,8 +541,8 @@ The ARD framework remains responsible for scheduling jobs, assigning
 resources and managing the archive. Direct integration of the SAR processor
 with a particular workload manager, such as Slurm, is not required.
 
-10. Quality assurance and reproducibility
------------------------------------------
+Quality assurance and reproducibility
+-------------------------------------
 
 The processor provides sufficient information and means to assess the
 scientific quality and operational reliability of the processing results.
@@ -595,9 +595,6 @@ Quantitative accuracy thresholds, test data and numerical comparison
 criteria are to be defined separately, taking into account the applicable
 CEOS-ARD product specification :cite:`sprs-ceos_2026` and mission-specific
 performance.
-
-References
-----------
 
 .. bibliography::
    :style: plain
