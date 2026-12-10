@@ -183,7 +183,7 @@ supported source products:
 * Multilooking or equivalent spatial averaging in the linear intensity
   domain, with configurable range and azimuth look factors where applicable.
 * Area-based Radiometric Terrain Correction (RTC) using a DEM, as described
-  by :cite:t:`sprs-small_2011` and :cite:t:`sprs-shiroma.etal_2022`,
+  by :cite:t:`small_2011` and :cite:t:`shiroma.etal_2022`,
   or a scientifically equivalent method.
 * Generation of radiometrically terrain-corrected gamma nought backscatter.
 * DEM-assisted geometric terrain correction based on the SAR acquisition
@@ -400,7 +400,7 @@ beta nought to terrain-flattened gamma nought in radar geometry.
 
 This definition is consistent with the Scattering Area Image
 specified in the CEOS-ARD SAR Product Family Specification
-:cite:`sprs-ceos_2026`.
+:cite:`ceos_2026`.
 
 The SAR processor may provide this quantity directly or provide an
 alternative representation from which it can be derived by the
@@ -593,11 +593,5 @@ integrations. Candidate test scenarios include:
 
 Quantitative accuracy thresholds, test data and numerical comparison
 criteria are to be defined separately, taking into account the applicable
-CEOS-ARD product specification :cite:`sprs-ceos_2026` and mission-specific
+CEOS-ARD product specification :cite:`ceos_2026` and mission-specific
 performance.
-
-.. bibliography::
-   :style: plain
-   :keyprefix: sprs-
-   :labelprefix: SPRS-
-   :filter: docname in docnames
