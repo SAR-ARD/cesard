@@ -18,4 +18,4 @@ dependencies:
   - python-dateutil
   - requests
   - scipy
-  - spatialist>=0.20.1
+  - spatialist>=0.20.3
