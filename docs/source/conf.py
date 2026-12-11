@@ -15,7 +15,7 @@ version_full = get_version(project)
 # The short X.Y version.
 version = '.'.join(version_full.split('.')[:2])
 # release is automatically added to the LaTeX document title and header.
-release = version
+release = version_full
 
 # -- General Sphinx configuration -------------------------------------------
 
@@ -57,11 +57,11 @@ nitpicky = True
 # -- sphinx.ext.autodoc ------------------------------------------------------
 
 autodoc_mock_imports = [
-    'pyproj',
-    'multiformats',
-    'lxml',
-    'pyroSAR',
     'asf_search',
+    'lxml',
+    'multiformats',
+    'pyproj',
+    'pyroSAR',
     'pystac',
 ]
 
@@ -236,16 +236,45 @@ latex_elements = {
     'extraclassoptions': 'openany,oneside'
 }
 
-# Grouping the document tree into LaTeX files. List of tuples
-# (source start file, target name, title,
-#  author, documentclass [howto, manual, or own class]).
+########################################################################################
+# full documentation
+
 latex_documents = [
-    ('index',
-     '{}.tex'.format(project),
-     r'{} Documentation'.format(project),
-     authors,
-     'manual'),
+    (
+        'index',
+        f'{project}.tex',
+        f'{project} Documentation',
+        authors,
+        'manual'
+    ),
 ]
+########################################################################################
+# standalone specifications document
+
+# master_doc = 'specifications/sar_processor_requirements'
+#
+# # Only read the SPRS source document.
+# include_patterns = [f'{master_doc}.rst']
+#
+# # No API documentation needs to be generated.
+# autosummary_generate = False
+#
+# # Append a bibliography to the standalone document.
+# rst_epilog = """
+# .. bibliography::
+#    :style: plain
+# """
+#
+# latex_documents = [
+#     (
+#         master_doc,
+#         f'{project}_sprs.tex',
+#         '', # get title from master_doc
+#         authors,
+#         'howto'
+#     ),
+# ]
+########################################################################################
 
 # The name of an image file (relative to this directory) to place at the top of
 # the title page.

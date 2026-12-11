@@ -9,5 +9,6 @@ See for example `s1ard <https://github.com/SAR-ARD/s1ard>`_ for Sentinel-1 ARD p
 
     general/index.rst
     api/index.rst
+    specifications/index.rst
     about/index.rst
     tocs.rst

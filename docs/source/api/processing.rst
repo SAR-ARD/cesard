@@ -4,7 +4,8 @@ Processing
 SAR
 ^^^
 Implementation of full SAR processing is the responsibility of the satellite-specific processor packages like `s1ard`.
-`cesard` however offers some general functions that these processors might make use of.
+However, the aim of `cesard` is to centrally define the requirements for SAR processors (see section :ref:`sar_processor_requirements`)
+and offer general functions that these processor packages might make use of.
 The :mod:`cesard.snap` module offers some functions to interface the SNAP processor with the respective ARD processor and some general processing functions.
 
 SNAP
