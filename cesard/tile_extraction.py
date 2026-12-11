@@ -55,9 +55,11 @@ def tile_from_aoi(
     kml = get_kml()
     with Vector(kml, driver='KML') as vec_kml:
         tiles = []
-        with combine_polygons(vector, multipolygon=True) as vec_aoi:
-            if vec_aoi.getProjection(type='epsg') != 4326:
-                vec_aoi.reproject(projection=4326)
+        with combine_polygons(
+                vector,
+                crs=4326,
+                multipolygon=True
+        ) as vec_aoi:
             feature = vec_aoi.getFeatureByIndex(0)
             geom = feature.GetGeometryRef()
             vec_kml.layer.SetSpatialFilter(geom)
