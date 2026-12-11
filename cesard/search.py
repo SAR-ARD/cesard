@@ -105,7 +105,8 @@ class ASFArchive(SceneArchive):
             maxdate: str | datetime | None = None,
             vectorobject: Vector | None = None,
             date_strict: bool = True,
-            return_value: str | list[str] = 'scene'
+            return_value: str | list[str] = 'scene',
+            frameNumber: int | str | list[int | str] | None = None
     ) -> list[str | tuple[str] | ASF]:
         """
         Select scenes from the ASF catalog. This is a simple wrapper around the function
@@ -134,6 +135,8 @@ class ASFArchive(SceneArchive):
             - not strict: stop >= mindate & start <= maxdate
         return_value:
             the metadata return value; see :func:`~cesard.search.asf_select` for details
+        frameNumber:
+            the Sentinel-1 data take ID or list of IDs; see :func:`~cesard.search.asf_select`.
         
         Returns
         -------
@@ -145,7 +148,8 @@ class ASFArchive(SceneArchive):
         asf_select
         """
         return asf_select(sensor, product, acquisition_mode, mindate, maxdate, vectorobject,
-                          return_value=return_value, date_strict=date_strict)
+                          return_value=return_value, date_strict=date_strict,
+                          frameNumber=frameNumber)
 
 
 def asf_select(
@@ -156,7 +160,8 @@ def asf_select(
         maxdate: str | datetime | None = None,
         vectorobject: Vector | None = None,
         date_strict: bool = True,
-        return_value: str | list[str] = 'scene'
+        return_value: str | list[str] = 'scene',
+        frameNumber: int | str | list[int | str] | None = None
 ) -> list[str | tuple[str] | ASF]:
     """
     Search scenes in the Alaska Satellite Facility (ASF) data catalog.
@@ -197,6 +202,11 @@ def asf_select(
         - product: the product type
         - scene: the scene's storage location path (default)
         - sensor: the satellite platform
+    frameNumber:
+        the Sentinel-1 data take ID in decimal (int) or hexadecimal (str) representation.
+        Hexadecimal strings may contain one to six digits and an optional ``0x`` prefix.
+        IDs must fit in six hexadecimal digits. A list can mix representations and
+        matches any of the specified IDs. An empty list returns no scenes.
 
     Returns
     -------
@@ -205,6 +215,22 @@ def asf_select(
         whether `return_type` is of type string, list or :class:`~cesard.search.ASF`.
     
     """
+    datatakes = set()
+    search_kwargs = {}
+    if frameNumber is not None:
+        ids = frameNumber if isinstance(frameNumber, list) else [frameNumber]
+        if not ids:
+            return []
+        for value in ids:
+            if isinstance(value, str) and re.fullmatch(r'(?:0[xX])?[0-9a-fA-F]{1,6}', value):
+                number = int(value, 16)
+            elif isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 0xFFFFFF:
+                number = value
+            else:
+                raise ValueError(f'invalid Sentinel-1 datatake ID: {value!r}')
+            datatakes.add(f'{number:06X}')
+        search_kwargs['granule_list'] = [f'S1?_*_{x}_????*' for x in sorted(datatakes)]
+
     if isinstance(return_value, str):
         return_values = [return_value]
     else:
@@ -269,7 +295,8 @@ def asf_select(
                         beamMode=beam_mode,
                         start=start,
                         end=stop,
-                        cmr_keywords=cmr_keywords).geojson()
+                        cmr_keywords=cmr_keywords,
+                        **search_kwargs).geojson()
     
     features = result['features']
     
@@ -278,13 +305,20 @@ def asf_select(
     
     if date_strict:
         features = [x for x in features
-                    if start <= date_extract(x, 'startTime')
-                    and date_extract(x, 'stopTime') <= stop]
+                    if (start is None or start <= date_extract(x, 'startTime'))
+                    and (stop is None or date_extract(x, 'stopTime') <= stop)]
+
+    if datatakes:
+        # Wildcard searches can return processing levels unsupported by ASF, such as RAW.
+        features = [x for x in features
+                    if re.search('GRD|SLC|SM|OCN', x['properties']['processingLevel'])]
     
-    features = sorted([ASF(x) for x in features])
+    scenes = [ASF(x) for x in features]
+    if datatakes:
+        scenes = [x for x in scenes if x.frameNumber in datatakes]
     
     out = []
-    for item in features:
+    for item in sorted(scenes):
         values = []
         for key in return_values:
             if key == 'ASF':
