@@ -1,4 +1,4 @@
-asf_search
+asf_search>=12.0.7
 gdal>=3.5.0
 geopandas
 lxml
